@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --bg-primary: #060d1f;
+    --bg-secondary: #0a1633;
+    --bg-elevated: #0e1d42;
+    --text-primary: #e6ecff;
+    --text-muted: #9aa7c7;
+    --text-subtle: #6b7aa1;
+    --accent-primary: #3b4ef0;
+    --accent-secondary: #22d3ee;
+    --accent-violet: #8b5cf6;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-hover: rgba(255, 255, 255, 0.085);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --grid-line: rgba(255, 255, 255, 0.035);
+    --shadow-color: rgba(2, 6, 23, 0.65);
+    --nav-bg: rgba(6, 13, 31, 0.72);
+    --code-bg: #081229;
+  }
+
+  .light {
+    --bg-primary: #f4f7ff;
+    --bg-secondary: #e8eefc;
+    --bg-elevated: #ffffff;
+    --text-primary: #0a1633;
+    --text-muted: #425278;
+    --text-subtle: #64749c;
+    --accent-primary: #2f42e0;
+    --accent-secondary: #0891b2;
+    --accent-violet: #7c3aed;
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-hover: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(10, 22, 51, 0.1);
+    --grid-line: rgba(10, 22, 51, 0.045);
+    --shadow-color: rgba(15, 23, 42, 0.12);
+    --nav-bg: rgba(244, 247, 255, 0.78);
+    --code-bg: #0b1630;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    background: linear-gradient(160deg, var(--bg-secondary) 0%, var(--bg-primary) 55%, var(--bg-primary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(59, 78, 240, 0.35);
+    color: #ffffff;
+  }
+
+  /* Custom focus ring for keyboard accessibility */
+  :focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 1rem;
+    box-shadow: 0 16px 40px -22px var(--shadow-color);
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, var(--accent-primary) 0%, var(--accent-secondary) 52%, var(--accent-violet) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Animated gradient border for Featured Hisaab.Bot card */
+  .featured-border {
+    position: relative;
+    border-radius: 1.25rem;
+    padding: 1.5px;
+    background: linear-gradient(120deg, #3b4ef0, #22d3ee, #8b5cf6, #3b4ef0);
+    background-size: 260% 260%;
+    animation: gradientX 7s ease infinite;
+  }
+
+  /* Holographic sheen used on Hackathon badge & Certificate card */
+  .holo-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .holo-sheen::after {
+    content: '';
+    position: absolute;
+    inset: -120% -60%;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(34, 211, 238, 0.22) 48%,
+      rgba(139, 92, 246, 0.22) 52%,
+      rgba(255, 255, 255, 0.14) 55%,
+      transparent 68%
+    );
+    transform: translateX(-40%) rotate(12deg);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .holo-sheen:hover::after {
+    transform: translateX(45%) rotate(12deg);
+  }
+
+  /* 3D Flip Card utilities */
+  .flip-scene {
+    perspective: 1100px;
+  }
+  .flip-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flip-scene:hover .flip-inner,
+  .flip-scene:focus-within .flip-inner,
+  .flip-scene[data-flipped='true'] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Marquee pause on hover */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Custom cursor active mode (desktop only) */
+@media (pointer: fine) and (hover: hover) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* Subtle film-grain noise overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
